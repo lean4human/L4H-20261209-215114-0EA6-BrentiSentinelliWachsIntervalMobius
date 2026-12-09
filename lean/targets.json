@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215114-0EA6-BrentiSentinelliWachsIntervalMobius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, write $[n]=\\{1,\\ldots,n\\}$ and let $W(S_n)$ consist of the permutations of $[n]$ in which the values $2a-1$ and $2a$ occupy adjacent positions for every $1\\le a\\le\\lfloor n/2\\rfloor$. Equip $W(S_n)$ with the partial order induced by strong Bruhat order on $S_n$.\n\nLet $\\mu_{W(S_n)}$ be the Möbius function of this finite poset. Brenti and Sentinelli conjecture that for every $n\\ge 1$ and all $u,v\\in W(S_n)$ with $u\\le v$,\n$$\n\\mu_{W(S_n)}(u,v)\\in\\{-1,0,1\\}.\n$$",
+          "title": "Brenti–Sentinelli Conjecture 6.1 on Möbius values of Wachs Bruhat intervals",
+          "value": "The conjecture extends the value restriction for intervals starting at the identity to intervals with arbitrary comparable endpoints. For $u<v$, it also restricts the reduced Euler characteristic of the order complex of $(u,v)$ to three values."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $[n]=\\{1,\\ldots,n\\}$。用 $W(S_n)$ 表示 $[n]$ 的所有 Wachs 置换。一个置换属于 $W(S_n)$ 当且仅当对每个 $1\\le a\\le\\lfloor n/2\\rfloor$，数值 $2a-1$ 与 $2a$ 在该置换中所处的位置均相邻。给 $W(S_n)$ 赋予由 $S_n$ 上的强 Bruhat 序诱导的偏序。\n\n记这个有限偏序集的莫比乌斯函数为 $\\mu_{W(S_n)}$。Brenti 与 Sentinelli 猜想，对每个 $n\\ge 1$ 以及所有满足 $u\\le v$ 的 $u,v\\in W(S_n)$，有\n$$\n\\mu_{W(S_n)}(u,v)\\in\\{-1,0,1\\}.\n$$",
+          "title": "Brenti–Sentinelli 关于 Wachs 置换区间莫比乌斯函数值的猜想 6.1",
+          "value": "原文给出了以恒等置换为下端点时的取值。该猜想将取值限制推广到任意可比端点，并且把 $u<v$ 时开区间 $(u,v)$ 的序复形的约化欧拉示性数限制在这三个值内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesco Brenti",
+          "Paolo Sentinelli"
+        ],
+        "locator": "§6, Conjecture 6.1, printed p. 36 (PDF page 36).",
+        "path": "README.md",
+        "prior_credit": "Brenti and Sentinelli give the Möbius values for intervals starting at the identity in Proposition 3.15 and report checking Conjecture 6.1 through n = 8. The cited TrureTuring archive gives a written formula and proof for all comparable endpoints in both parities.",
+        "revision": "0a43299a78a633641a8d87269384962293650de0",
+        "sha256": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a"
+      },
+      "state": "preparing",
+      "target_digest": "871efb26bf943c740ed8f717d288313e04afadf96ce2f96653ce976e437c1690"
+    }
+  }
 }
