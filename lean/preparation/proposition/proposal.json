@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The size $n$ is positive and may be even or odd.",
+      "id": "positive-size-and-permutations",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ u v : Equiv.Perm (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $[n]=\\{1,\\ldots,n\\}$ and let $W(S_n)$ consist of the permutations of $[n]$ in which the values $2a-1$ and $2a$ occupy adjacent positions for every $1\\le a\\le\\lfloor n/2\\rfloor$.",
+      "id": "ordinary-wachs-membership",
+      "lean_fragment": "def BrentiSentinelliWachs.IsWachs {n : ℕ} (w : Equiv.Perm (Fin n)) : Prop :=\n  ∀ a b : Fin n, a.val % 2 = 0 → b.val = a.val + 1 →\n    (w.symm a).val + 1 = (w.symm b).val ∨ (w.symm b).val + 1 = (w.symm a).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equip $W(S_n)$ with the partial order induced by strong Bruhat order on $S_n$.",
+      "id": "induced-strong-bruhat-order",
+      "lean_fragment": "def BrentiSentinelliWachs.prefixRank {n : ℕ}\n    (w : Equiv.Perm (Fin n)) (p q : ℕ) : ℕ :=\n  (Finset.univ.filter fun i : Fin n => i.val < p ∧ q ≤ (w i).val).card\n\n/-- Strong Bruhat order by the prefix rank criterion. -/\ndef BrentiSentinelliWachs.BruhatLE {n : ℕ} (u v : Equiv.Perm (Fin n)) : Prop :=\n  ∀ p q : ℕ, BrentiSentinelliWachs.prefixRank u p q ≤ BrentiSentinelliWachs.prefixRank v p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Möbius function is normalized by $\\mu_{W(S_n)}(u,u)=1$ and satisfies $\\mu_{W(S_n)}(u,v)=-\\sum_{u\\le z<v}\\mu_{W(S_n)}(u,z)$ for $u<v$, with $z\\in W(S_n)$.",
+      "id": "induced-poset-mobius-recurrence",
+      "lean_fragment": "noncomputable def BrentiSentinelliWachs.mobius {n : ℕ}\n    (u v : Equiv.Perm (Fin n)) : ℤ := by\n  classical\n  let initial : Equiv.Perm (Fin n) → ℤ := fun w => if u = w then 1 else 0\n  let step (previous : Equiv.Perm (Fin n) → ℤ) (w : Equiv.Perm (Fin n)) : ℤ :=\n    if u = w then 1\n    else\n      let predecessors := Finset.univ.filter fun z : Equiv.Perm (Fin n) =>\n        BrentiSentinelliWachs.IsWachs z ∧ BrentiSentinelliWachs.BruhatLE u z ∧\n          BrentiSentinelliWachs.BruhatLE z w ∧ z ≠ w\n      -(predecessors.sum previous)\n  exact (Nat.rec (motive := fun _ => Equiv.Perm (Fin n) → ℤ) initial\n    (fun _ previous => step previous) (Fintype.card (Equiv.Perm (Fin n)))) v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu_{W(S_n)}$ be the Möbius function of this finite poset. Brenti and Sentinelli conjecture that for every $n\\ge 1$ and all $u,v\\in W(S_n)$ with $u\\le v$,\n$$\n\\mu_{W(S_n)}(u,v)\\in\\{-1,0,1\\}.\n$$",
+      "id": "all-comparable-intervals-three-values",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ u v : Equiv.Perm (Fin n),\n    BrentiSentinelliWachs.IsWachs u → BrentiSentinelliWachs.IsWachs v →\n    BrentiSentinelliWachs.BruhatLE u v →\n    BrentiSentinelliWachs.mobius u v ∈ ({-1, 0, 1} : Set ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a43299a78a633641a8d87269384962293650de0",
+  "reading": {
+    "en": {
+      "contribution": "The registered target encodes Wachs membership, strong Bruhat order via prefix counts and the Möbius function by finite recurrence. It fixes the full positive conjectural statement for formal proof or disproof.",
+      "credit": "Francesco Brenti and Paolo Sentinelli proposed Conjecture 6.1 in arXiv:2212.04932v1 (9 December 2022), p. 36. They proved the identity-lower-endpoint result in Proposition 3.15 and report verification through n=8. TrureTuring archive 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 records a full written proof and partial Lean checks.",
+      "motivation": "The authors computed Möbius values for intervals with the identity as the lower endpoint. Conjecture 6.1 asks for the same three-value restriction over arbitrary comparable ordinary Wachs permutations, covering both parities. For strict intervals, these values also give the reduced Euler characteristics of the associated open interval order complexes.",
+      "statement": "For each positive integer $n$, write $[n]=\\{1,\\ldots,n\\}$ and let $W(S_n)$ consist of the permutations of $[n]$ in which the values $2a-1$ and $2a$ occupy adjacent positions for every $1\\le a\\le\\lfloor n/2\\rfloor$. Equip $W(S_n)$ with the partial order induced by strong Bruhat order on $S_n$.\n\nLet $\\mu_{W(S_n)}$ be the Möbius function of this finite poset. Brenti and Sentinelli conjecture that for every $n\\ge 1$ and all $u,v\\in W(S_n)$ with $u\\le v$,\n$$\n\\mu_{W(S_n)}(u,v)\\in\\{-1,0,1\\}.\n$$",
+      "title": "Brenti–Sentinelli Conjecture 6.1 on Möbius values of Wachs Bruhat intervals"
+    },
+    "zh": {
+      "contribution": "登记目标以逆像位置的相邻条件定义普通 Wachs 置换，通过前缀阈值计数定义强 Bruhat 序，并用有限递推定义诱导偏序的莫比乌斯函数，固定可供形式化证明或否证的完整原猜想。",
+      "credit": "Francesco Brenti 与 Paolo Sentinelli 在 arXiv:2212.04932v1（2022 年 12 月 9 日）第 36 页提出猜想 6.1，在命题 3.15 中证明以恒等置换为下端点的情形，并报告规模不超过 8 的验证。固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 TrureTuring 档案记载完整书面证明和部分 Lean 检查。",
+      "motivation": "作者在命题 3.15 中计算了以恒等置换为下端点的区间莫比乌斯值。猜想 6.1 将三个整数的取值限制推广到任意可比普通 Wachs 置换的区间，包含奇偶两种规模。对于严格区间，莫比乌斯值也等于相应开区间序复形的约化欧拉示性数。",
+      "statement": "对每个正整数 $n$，记 $[n]=\\{1,\\ldots,n\\}$。用 $W(S_n)$ 表示 $[n]$ 的所有 Wachs 置换。一个置换属于 $W(S_n)$ 当且仅当对每个 $1\\le a\\le\\lfloor n/2\\rfloor$，数值 $2a-1$ 与 $2a$ 在该置换中所处的位置均相邻。给 $W(S_n)$ 赋予由 $S_n$ 上的强 Bruhat 序诱导的偏序。\n\n记这个有限偏序集的莫比乌斯函数为 $\\mu_{W(S_n)}$。Brenti 与 Sentinelli 猜想，对每个 $n\\ge 1$ 以及所有满足 $u\\le v$ 的 $u,v\\in W(S_n)$，有\n$$\n\\mu_{W(S_n)}(u,v)\\in\\{-1,0,1\\}.\n$$",
+      "title": "Brenti–Sentinelli 关于 Wachs 置换区间莫比乌斯函数值的猜想 6.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215114-0EA6-BrentiSentinelliWachsIntervalMobius",
+  "review_scope": {
+    "boundary_cases": "Size one gives the unique singleton interval and paired-value adjacency is vacuous there. Odd sizes include the free largest value. Equal endpoints have Möbius value one. All strict iterations use finitely many properly ordered Wachs predecessors.",
+    "correspondence": {
+      "conclusion": "The integer Möbius value calculated on the induced finite Wachs poset is an element of the integer set consisting of −1, 0 and 1.",
+      "correspondence": "Relabeling [n] by Fin n preserves all positions and values. Threshold counts implement the strong Bruhat tableau criterion with the correct direction. The finite recurrence stabilizes after the ambient permutation cardinality by induction on strict-chain length. The full conjunction of endpoint hypotheses and membership conclusion matches the source.",
+      "definitions": "Sections 2 and 3, pp. 4–5 and 7, define the value-pair involution, ordinary Wachs permutations and the induced strong Bruhat order. The target implements these using zero-based inverse positions and prefix threshold counts.",
+      "hypotheses": "Positive natural n, two permutations satisfying the complete paired-value adjacency condition, and lower-to-upper comparability in the induced strong Bruhat order are the full interval hypotheses.",
+      "reviewer": "site-review-0dgEOdgYGxbH5lkqcyoPorTklpEdWbhxK__PQqLTVlE",
+      "scope": "The registered proposition is Conjecture 6.1 in the fixed preprint, for arbitrary comparable ordinary Wachs endpoints and all positive sizes. Conjecture 6.2 concerns signed permutations, 6.3 and 6.4 concern convex hulls, and Problem 1 concerns left weak order.",
+      "source_statement": "Conjecture 6.1, section 6, p. 36, asks whether for every positive integer n the Möbius values of all intervals of W(S_n) lie in {0,1,−1}. The original paper reports verification for n≤8."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib only. The correspondence rests on the standard finite-poset Möbius recurrence and Theorem 2.4 of the paper. The fixed archive records a written proof as background and identifies incomplete formalization.",
+    "domains": "Natural positive sizes; ordinary permutations of Fin n; prefix lengths and value thresholds in the naturals; Möbius values in the integers. Out-of-range prefix and threshold cases give equal counts.",
+    "nonvacuity": "Identity permutations satisfy membership and reflexive order for every positive size. Reversing a complete pair from the identity gives strict comparable endpoints in size two, so the target covers genuine nontrivial intervals.",
+    "preparer": "site-publication-0a43299a78a633641a8d87269384962293650de0",
+    "reviewer": "site-review-0dgEOdgYGxbH5lkqcyoPorTklpEdWbhxK__PQqLTVlE",
+    "source_sha256": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a",
+    "target_digest": "871efb26bf943c740ed8f717d288313e04afadf96ce2f96653ce976e437c1690"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Brenti",
+      "Paolo Sentinelli"
+    ],
+    "locator": "§6, Conjecture 6.1, printed p. 36 (PDF page 36).",
+    "path": "README.md",
+    "prior_credit": "Brenti and Sentinelli give the Möbius values for intervals starting at the identity in Proposition 3.15 and report checking Conjecture 6.1 through n = 8. The cited TrureTuring archive gives a written formula and proof for all comparable endpoints in both parities.",
+    "revision": "0a43299a78a633641a8d87269384962293650de0",
+    "sha256": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a"
+  },
+  "source_digest": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a",
+  "sources": {
+    "README.md": {
+      "sha256": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- With zero-based values, each even value and its in-range successor\n    must occur in adjacent positions. -/\ndef BrentiSentinelliWachs.IsWachs {n : ℕ} (w : Equiv.Perm (Fin n)) : Prop :=\n  ∀ a b : Fin n, a.val % 2 = 0 → b.val = a.val + 1 →\n    (w.symm a).val + 1 = (w.symm b).val ∨ (w.symm b).val + 1 = (w.symm a).val\n\n/-- The number of entries at least `q` among the first `p` positions. -/\ndef BrentiSentinelliWachs.prefixRank {n : ℕ}\n    (w : Equiv.Perm (Fin n)) (p q : ℕ) : ℕ :=\n  (Finset.univ.filter fun i : Fin n => i.val < p ∧ q ≤ (w i).val).card\n\n/-- Strong Bruhat order by the prefix rank criterion. -/\ndef BrentiSentinelliWachs.BruhatLE {n : ℕ} (u v : Equiv.Perm (Fin n)) : Prop :=\n  ∀ p q : ℕ, BrentiSentinelliWachs.prefixRank u p q ≤ BrentiSentinelliWachs.prefixRank v p q\n\n/-- Iterate the Möbius recurrence on the induced Wachs order. The number of\n    ambient permutations bounds the length of every strict chain. -/\nnoncomputable def BrentiSentinelliWachs.mobius {n : ℕ}\n    (u v : Equiv.Perm (Fin n)) : ℤ := by\n  classical\n  let initial : Equiv.Perm (Fin n) → ℤ := fun w => if u = w then 1 else 0\n  let step (previous : Equiv.Perm (Fin n) → ℤ) (w : Equiv.Perm (Fin n)) : ℤ :=\n    if u = w then 1\n    else\n      let predecessors := Finset.univ.filter fun z : Equiv.Perm (Fin n) =>\n        BrentiSentinelliWachs.IsWachs z ∧ BrentiSentinelliWachs.BruhatLE u z ∧\n          BrentiSentinelliWachs.BruhatLE z w ∧ z ≠ w\n      -(predecessors.sum previous)\n  exact (Nat.rec (motive := fun _ => Equiv.Perm (Fin n) → ℤ) initial\n    (fun _ previous => step previous) (Fintype.card (Equiv.Perm (Fin n)))) v\n\n/-- Brenti–Sentinelli, arXiv:2212.04932v1, Conjecture 6.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ u v : Equiv.Perm (Fin n),\n    BrentiSentinelliWachs.IsWachs u → BrentiSentinelliWachs.IsWachs v →\n    BrentiSentinelliWachs.BruhatLE u v →\n    BrentiSentinelliWachs.mobius u v ∈ ({-1, 0, 1} : Set ℤ)\n",
+    "state": "preparing",
+    "target_digest": "871efb26bf943c740ed8f717d288313e04afadf96ce2f96653ce976e437c1690"
+  },
+  "target_id": "proposition"
+}

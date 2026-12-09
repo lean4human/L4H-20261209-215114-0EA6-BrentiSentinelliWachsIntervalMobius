@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=1 the unique permutation has no complete value pair. The n=0 branch is excluded by 0 < n, consistent with the paper using P.",
+      "clause": "positive-size-and-permutations",
+      "conclusion": "The three-value property is required for every positive size. No finite cutoff or parity restriction is introduced by representing the size as a natural number.",
+      "definitions": "Equiv.Perm (Fin n) represents a bijection of the n-element set by relabeling each value and position i as i minus one. This realizes exactly the ordinary symmetric group S_n.",
+      "dependencies": "The finite type Fin n and Equiv.Perm come from Mathlib. Their standard definitions suffice to express permutations on n elements.",
+      "hypotheses": "The sole size restriction is positivity, with the endpoint membership and order restrictions stated later in the target. Both even and odd positive integers are included.",
+      "nonvacuity": "At every positive n the identity permutation exists, preserves adjacent paired values, and is comparable to itself. Thus the endpoint conditions have witnesses.",
+      "quantifiers": "Paper section 2, lines 68–69, defines P as positive integers and [n] as the one-based n-element set. Conjecture 6.1 quantifies over every n in P. The target quantifies over natural n under 0 < n.",
+      "scope_and_credit": "This is the size and ordinary-permutation domain in Brenti and Sentinelli, arXiv:2212.04932v1, Conjecture 6.1, page 36, with the notation of section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 there is no in-range pair and for n=2 both permutations have adjacent paired values. In odd sizes the singleton may occupy any position allowed by adjacency of the other pairs.",
+      "clause": "ordinary-wachs-membership",
+      "conclusion": "The requirement is exactly membership in W(S_n) based on inverse positions, including arbitrary orientation of each pair. Both endpoint predicates are included in wishpool_target_prop.",
+      "definitions": "Paper p. 4 defines the involution i* and p. 5 defines W(S_n) by |σ⁻¹(i)−σ⁻¹(i*)| ≤ 1 for i in [n−1]. Distinct paired values have distinct inverse positions, so that condition is exactly adjacency. Subtracting one from both values and positions gives the two equalities in IsWachs.",
+      "dependencies": "The inverse equivalence w.symm provides the unique position of each value. Fin bounds, natural addition and the remainder modulo two express in-range neighboring value pairs.",
+      "hypotheses": "Only complete pairs inside Fin n are tested. The final unpaired largest value when n is odd never has an in-range successor, which matches the paper definition.",
+      "nonvacuity": "The identity and the permutation obtained by reversing any one complete neighboring pair satisfy the condition. This shows the membership condition retains genuine permutations.",
+      "quantifiers": "For every pair of finite values a,b, IsWachs requires adjacency whenever a is even and b.val = a.val + 1. This checks every one-based pair (2k−1,2k) with 1 ≤ k ≤ floor(n/2).",
+      "scope_and_credit": "The adjacency predicate is the ordinary Wachs definition from section 2, p. 5, using the involution on p. 4. The signed group definition is the subject of Conjecture 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=0 the count is zero, at p≥n both counts are the same full-permutation count, at q=0 both counts equal the prefix size, and at q≥n both counts are zero. These extra natural indices impose no extra constraints.",
+      "clause": "induced-strong-bruhat-order",
+      "conclusion": "The inequality is in the correct direction, with the identity at the bottom. The formal relation agrees with strong Bruhat comparability between the two endpoints.",
+      "definitions": "Paper p. 4, Theorem 2.4, gives the tableau criterion. For equal-length sorted prefix lists, coordinatewise u ≤ v is equivalent to count_u(≥q) ≤ count_v(≥q) for every q, by comparing the positions of thresholds. In strong Bruhat order, a length-increasing transposition of positions i<j exchanges a smaller entry with a larger one and increases or preserves every prefix threshold count. Thus Bruhat implies all prefix comparisons, and all prefix comparisons imply the restricted tableau tests in Theorem 2.4.",
+      "dependencies": "The comparison uses only finite-set cardinality and natural inequalities. Its equivalence to the source follows from the tableau criterion and the usual strong Bruhat transposition characterization.",
+      "hypotheses": "The definition compares ambient permutations. The target requires both endpoints to satisfy IsWachs and the recurrence filters every contributing element by IsWachs, giving precisely the induced order described on pp. 3 and 7.",
+      "nonvacuity": "The identity satisfies BruhatLE with itself by reflexivity of natural-number inequalities. For n=2 the identity is below the transposition of the paired values, giving a strict comparable Wachs pair.",
+      "quantifiers": "BruhatLE checks every prefix length p and every threshold q as natural numbers. For each valid prefix, the comparisons at every threshold express coordinatewise comparison of the increasing rearrangements of the two prefix lists.",
+      "scope_and_credit": "Theorem 2.4 and the induced-order paragraph on p. 7 establish the source order. The fixed TrureTuring motivation archive identifies prefix counts as the comparison convention. The formalization directly uses this ambient criterion, including when the archive flags a discrepancy in Theorem 3.13 of v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal branch returns one at every iteration, including n=1. A strict comparable pair with no intermediate elements gives minus one. All sums are finite and use integer arithmetic.",
+      "clause": "induced-poset-mobius-recurrence",
+      "conclusion": "By induction on the longest strict chain from u to w, the computed value is correct at w after at least that many iterations. At length zero the diagonal is fixed. At positive length all predecessors have smaller chain length, so their previous values give the defining recurrence. Fintype.card of the ambient permutation type bounds the length of every strict chain and yields a correct stabilized value at v.",
+      "definitions": "The source recurrence has μ(u,u)=1 and μ(u,w)=−Σ_{u≤z<w} μ(u,z) within the induced Wachs poset. The initial function is one at u and zero elsewhere. Each step fixes u at one and uses the negative sum of the preceding iterate at the strict predecessors.",
+      "dependencies": "Finite enumeration of Equiv.Perm (Fin n), Fintype.card, Finset.filter, Finset.sum and Nat.rec are sufficient. The mathematical identification requires finite-poset recurrence and the established Bruhat order property. No value-restriction theorem is assumed.",
+      "hypotheses": "For comparable Wachs u,w, each predecessor z in the filter is again Wachs and comparable to u,w in the same ambient order. Antisymmetry of the Bruhat relation and z ≠ w identify strict inequality.",
+      "nonvacuity": "The identity diagonal is available for every positive n, and comparable adjacent-pair reversal gives a nontrivial interval for n=2. The recurrence includes both without requiring extra existence assumptions.",
+      "quantifiers": "With a fixed lower endpoint u and a variable current upper endpoint w, the function sums over every Wachs z with u ≤ z ≤ w and z ≠ w. This is exactly the strict predecessor set for u ≤ w.",
+      "scope_and_credit": "The recurrence agrees with the standard Möbius function used by the authors, including the summation over [e,v) in the proof of Proposition 3.15 on p. 18. The target expresses the full induced order on ordinary Wachs permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case u=v must return one and is included. If one extends the Möbius function to incomparable pairs by zero, those extra pairs automatically satisfy the source value restriction. The interval statement is therefore equivalent to that convention.",
+      "clause": "all-comparable-intervals-three-values",
+      "conclusion": "The target asserts membership of mobius u v in ({-1, 0, 1} : Set ℤ), matching precisely the positive conjectural assertion μ(u,v) ∈ {0,1,−1} in Conjecture 6.1.",
+      "definitions": "The notation μ_{W(S_n)} denotes the Möbius function of the induced finite poset, and the target encodes it by the recurrence described above. The right-hand set is a set of integers with exactly the entries −1, 0, 1.",
+      "dependencies": "The target imports Mathlib and defines Wachs membership, rank comparisons and the recurrence explicitly. The written proof recorded in the archive is background and the target statement has no dependence on that proof or a postulated value bound.",
+      "hypotheses": "The hypotheses are exactly 0 < n, IsWachs u, IsWachs v and BruhatLE u v. There is no condition on the lower endpoint being the identity, on parity, or on singleton location.",
+      "nonvacuity": "The hypotheses admit every identity diagonal and, from size two onwards, nontrivial Wachs intervals. They identify all ordinary Wachs intervals rather than only lower intervals covered in the paper.",
+      "quantifiers": "For every positive n and every pair u,v of permutations, the target imposes both Wachs memberships and BruhatLE u v before asserting the value restriction. The source says all u,v in W(S_n), understood as all intervals.",
+      "scope_and_credit": "Brenti and Sentinelli state the conjecture on p. 36 and report checks through n=8. Proposition 3.15 covers the identity lower endpoint. The fixed TrureTuring archive at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 records a full written proof and explicitly records the gap in end-to-end Lean formalization in lines 302–310.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5770e258fc616a5c085f13a4ae7bca00120c06301a09b311fa5b816e4da27890",
+  "repository": "lean4human/L4H-20261209-215114-0EA6-BrentiSentinelliWachsIntervalMobius",
+  "reviewer_operation": "site-review-0dgEOdgYGxbH5lkqcyoPorTklpEdWbhxK__PQqLTVlE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the entire Conjecture 6.1 statement at p. 36 with the definition of positive integers at p. 2, the pair involution and tableau criterion at p. 4, the Wachs definition at p. 5, the induced order at p. 7, and the recurrence and identity-endpoint result at p. 18. The frozen README explicitly gives the full domain, Wachs constraint, induced order, comparable endpoints, recurrence and integer value set. Each of these is covered by an anchored clause in the frozen Target.lean. The English and Chinese decoded statements and assumptions have the same mathematical content and the supplied KaTeX 0.19.1 records match all their formulas with empty warning arrays. The archive distinguishes the written proof for both parities from the partial Lean checks. The four remaining problems in section 6 have separate mathematical scopes and separate permanent IDs in the recent queue.",
+  "source_digest": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a",
+  "target_id": "proposition"
+}
