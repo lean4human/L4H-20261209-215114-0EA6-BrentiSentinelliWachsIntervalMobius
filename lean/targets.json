@@ -24,6 +24,30 @@
           "value": "原文给出了以恒等置换为下端点时的取值。该猜想将取值限制推广到任意可比端点，并且把 $u<v$ 时开区间 $(u,v)$ 的序复形的约化欧拉示性数限制在这三个值内。"
         }
       },
+      "review": {
+        "boundary_cases": "Size one gives the unique singleton interval and paired-value adjacency is vacuous there. Odd sizes include the free largest value. Equal endpoints have Möbius value one. All strict iterations use finitely many properly ordered Wachs predecessors.",
+        "correspondence": {
+          "conclusion": "The integer Möbius value calculated on the induced finite Wachs poset is an element of the integer set consisting of −1, 0 and 1.",
+          "correspondence": "Relabeling [n] by Fin n preserves all positions and values. Threshold counts implement the strong Bruhat tableau criterion with the correct direction. The finite recurrence stabilizes after the ambient permutation cardinality by induction on strict-chain length. The full conjunction of endpoint hypotheses and membership conclusion matches the source.",
+          "definitions": "Sections 2 and 3, pp. 4–5 and 7, define the value-pair involution, ordinary Wachs permutations and the induced strong Bruhat order. The target implements these using zero-based inverse positions and prefix threshold counts.",
+          "hypotheses": "Positive natural n, two permutations satisfying the complete paired-value adjacency condition, and lower-to-upper comparability in the induced strong Bruhat order are the full interval hypotheses.",
+          "reviewer": "site-review-0dgEOdgYGxbH5lkqcyoPorTklpEdWbhxK__PQqLTVlE",
+          "scope": "The registered proposition is Conjecture 6.1 in the fixed preprint, for arbitrary comparable ordinary Wachs endpoints and all positive sizes. Conjecture 6.2 concerns signed permutations, 6.3 and 6.4 concern convex hulls, and Problem 1 concerns left weak order.",
+          "source_statement": "Conjecture 6.1, section 6, p. 36, asks whether for every positive integer n the Möbius values of all intervals of W(S_n) lie in {0,1,−1}. The original paper reports verification for n≤8."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib only. The correspondence rests on the standard finite-poset Möbius recurrence and Theorem 2.4 of the paper. The fixed archive records a written proof as background and identifies incomplete formalization.",
+        "domains": "Natural positive sizes; ordinary permutations of Fin n; prefix lengths and value thresholds in the naturals; Möbius values in the integers. Out-of-range prefix and threshold cases give equal counts.",
+        "evidence": {
+          "audit_sha256": "19161bec74994f1e5129f83455f8e0391c78b596bd43bbcf12fe0e6464fa1435",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5770e258fc616a5c085f13a4ae7bca00120c06301a09b311fa5b816e4da27890"
+        },
+        "nonvacuity": "Identity permutations satisfy membership and reflexive order for every positive size. Reversing a complete pair from the identity gives strict comparable endpoints in size two, so the target covers genuine nontrivial intervals.",
+        "preparer": "site-publication-0a43299a78a633641a8d87269384962293650de0",
+        "reviewer": "site-review-0dgEOdgYGxbH5lkqcyoPorTklpEdWbhxK__PQqLTVlE",
+        "source_sha256": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a",
+        "target_digest": "871efb26bf943c740ed8f717d288313e04afadf96ce2f96653ce976e437c1690"
+      },
       "source": {
         "authors": [
           "Francesco Brenti",
@@ -35,7 +59,7 @@
         "revision": "0a43299a78a633641a8d87269384962293650de0",
         "sha256": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "871efb26bf943c740ed8f717d288313e04afadf96ce2f96653ce976e437c1690"
     }
   }
