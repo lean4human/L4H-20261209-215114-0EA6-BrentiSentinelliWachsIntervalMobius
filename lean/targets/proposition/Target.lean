@@ -26,7 +26,7 @@ noncomputable def BrentiSentinelliWachs.mobius {n : ℕ}
     else
       let predecessors := Finset.univ.filter fun z : Equiv.Perm (Fin n) =>
         BrentiSentinelliWachs.IsWachs z ∧ BrentiSentinelliWachs.BruhatLE u z ∧
-          BrentiSentinelliWachs.BruhatLE z w ∧ z ≠ w
+          BrentiSentinelliWachs.BruhatLE z w ∧ z ≠ w;
       -(predecessors.sum previous)
   exact (Nat.rec (motive := fun _ => Equiv.Perm (Fin n) → ℤ) initial
     (fun _ previous => step previous) (Fintype.card (Equiv.Perm (Fin n)))) v
