@@ -32,11 +32,11 @@
         "locator": "§6, Conjecture 6.1, printed p. 36 (PDF page 36).",
         "path": "README.md",
         "prior_credit": "Brenti and Sentinelli give the Möbius values for intervals starting at the identity in Proposition 3.15 and report checking Conjecture 6.1 through n = 8. The cited TrureTuring archive gives a written formula and proof for all comparable endpoints in both parities.",
-        "revision": "0a43299a78a633641a8d87269384962293650de0",
-        "sha256": "a7596e0c27f79e79eebb535037a372c3eee38f56f166c42a32942dce5e474e3a"
+        "revision": "ac36aa2f68ffc9e9465f424d4551c146cf1b617f",
+        "sha256": "28292293198a263e0287b9edcf18f013b65104721beb874e1cb465a25f539427"
       },
       "state": "preparing",
-      "target_digest": "871efb26bf943c740ed8f717d288313e04afadf96ce2f96653ce976e437c1690"
+      "target_digest": "8d04e54dfb6b3b3cc9eeb3855999ce34d4cbb596cd9b8d66fb048322e3753666"
     }
   }
 }
