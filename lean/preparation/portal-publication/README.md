@@ -19,7 +19,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Francesco Brenti and Paolo Sentinelli, Wachs permutations, Bruhat order and weak order, arXiv:2212.04932v1 (9 December 2022), §6, Conjecture 6.1, p. 36.
+    Francesco Brenti and Paolo Sentinelli, Wachs permutations, Bruhat order and weak order, arXiv:2212.04932v1 (9 December 2022). Section six, Conjecture Six point One, printed and PDF page thirty-six.
 
 ## Definitions and assumptions
 
@@ -29,11 +29,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Francesco Brenti, Paolo Sentinelli
 
-Location: §6, Conjecture 6.1, printed p. 36 (PDF page 36).
+Location: Section six, Conjecture Six point One, printed and PDF page thirty-six.
 
-Brenti and Sentinelli give the Möbius values for intervals starting at the identity in Proposition 3.15 and report checking Conjecture 6.1 through n = 8. The cited TrureTuring archive gives a written formula and proof for all comparable endpoints in both parities.
+In Proposition Three point Fifteen, Brenti and Sentinelli computed the Möbius values for intervals starting at the identity in odd and even sizes. They report checking Conjecture Six point One through size eight. The Trureturing dossier gives a formula and written proof for every positive size and all comparable endpoints, including odd sizes in which the unpaired largest value moves.
 
-Previous manuscript commit: `0a43299a78a633641a8d87269384962293650de0`
+Previous manuscript commit: `ac36aa2f68ffc9e9465f424d4551c146cf1b617f`
 
 ## 中文题面
 
@@ -43,3 +43,15 @@ Previous manuscript commit: `0a43299a78a633641a8d87269384962293650de0`
 $$
 \mu_{W(S_n)}(u,v)\in\{-1,0,1\}.
 $$
+
+## 中文来源说明
+
+Francesco Brenti 与 Paolo Sentinelli，《Wachs permutations, Bruhat order and weak order》，arXiv:2212.04932v1（二零二二年十二月九日）。第六节猜想六点一，印刷页和 PDF 第三十六页。
+
+## Mathematical value
+
+Brenti and Sentinelli computed the Möbius values for intervals starting at the identity. Extending the three-value restriction to arbitrary comparable endpoints would also constrain the reduced Euler characteristic of the order complex of each open interval with distinct comparable endpoints to minus one, zero, or one.
+
+## 中文价值说明
+
+布伦蒂与森蒂内利计算了以恒等置换为下端点的区间莫比乌斯函数值。把三值限制推广到任意可比端点，也会把两个不同且可比的端点所确定的开区间序复形的约化欧拉示性数限制为负一、零或一。
