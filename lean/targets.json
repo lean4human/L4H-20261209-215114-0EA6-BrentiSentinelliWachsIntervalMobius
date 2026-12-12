@@ -24,6 +24,30 @@
           "value": "布伦蒂与森蒂内利计算了以恒等置换为下端点的区间莫比乌斯函数值。把三值限制推广到任意可比端点，也会把两个不同且可比的端点所确定的开区间序复形的约化欧拉示性数限制为负一、零或一。"
         }
       },
+      "review": {
+        "boundary_cases": "One is the smallest size and gives a point. Odd sizes leave the largest value unpaired. Even sizes pair all values. Equal endpoints give one and a cover gives minus one.",
+        "correspondence": {
+          "conclusion": "The integer Möbius value in the induced interval belongs to the set of minus one, zero and one.",
+          "correspondence": "Shift values and positions down by one to obtain the Fin indexing. Compare upper-tail counts of each prefix in the tableau order. The recurrence takes only strict Wachs predecessors and stabilizes within the cardinality bound.",
+          "definitions": "The pairing involution and ordinary permutation set appear on pages four and five. The tableau criterion on page four and the induced order on page seven determine the ordered set. The finite-poset recurrence determines its Möbius function.",
+          "hypotheses": "The size is positive and there is no parity restriction. The two endpoints are ordinary Wachs permutations with the lower endpoint below or equal to the upper endpoint in strong Bruhat order.",
+          "reviewer": "site-review-aTUQEwR01eOb9p8fVOuQVXpdf9VUJkgFDZFR54wFrWM",
+          "scope": "The statement covers the original Conjecture Six point One, including all intervals in both parities. The other three conjectures and the left weak order question have their own original statements in Section six.",
+          "source_statement": "Conjecture Six point One in Section six on page thirty-six of the first preprint by Francesco Brenti and Paolo Sentinelli asks for the three possible interval Möbius values for ordinary Wachs permutations at every positive size."
+        },
+        "dependencies": "The frozen code imports Mathlib. Its mathematical interpretation uses the tableau criterion and the finite-poset Möbius recurrence. It invokes no pre-existing solution declaration.",
+        "domains": "The domains are the positive natural sizes, permutations of the finite type of that size, and integer Möbius values. Prefix lengths and thresholds are natural numbers.",
+        "evidence": {
+          "audit_sha256": "58debed3ca704c360dc2ac20de8e7497294a5a1db5b5362bb5a6e5112879ae54",
+          "owner_pull_request": 2,
+          "proposal_sha256": "4fd47f295eb94554876871a1af149de0c5af1deb8b9118ada388b2f06b5cda20"
+        },
+        "nonvacuity": "Identity permutations yield a diagonal interval at every positive size. At size two the identity and transposition yield a strict interval in the same induced order.",
+        "preparer": "site-publication-787784d4f929970d7f3a55079d3a10f669ceb4aa",
+        "reviewer": "site-review-aTUQEwR01eOb9p8fVOuQVXpdf9VUJkgFDZFR54wFrWM",
+        "source_sha256": "8dfdb13f50d426007c390c29616a391f5751f7277e37c711cff14d487acb73c0",
+        "target_digest": "8d04e54dfb6b3b3cc9eeb3855999ce34d4cbb596cd9b8d66fb048322e3753666"
+      },
       "source": {
         "authors": [
           "Francesco Brenti",
@@ -35,7 +59,7 @@
         "revision": "787784d4f929970d7f3a55079d3a10f669ceb4aa",
         "sha256": "8dfdb13f50d426007c390c29616a391f5751f7277e37c711cff14d487acb73c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8d04e54dfb6b3b3cc9eeb3855999ce34d4cbb596cd9b8d66fb048322e3753666"
     }
   }
