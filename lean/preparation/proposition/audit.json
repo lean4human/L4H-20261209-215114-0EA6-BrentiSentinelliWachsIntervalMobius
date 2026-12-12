@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size one is included with its single permutation. Size zero is excluded by the strict positivity premise.",
+      "clause": "positive-size",
+      "conclusion": "The resulting proposition covers the Möbius value of every comparable pair at every positive size.",
+      "definitions": "Adding one to each element of Fin n identifies the zero-based index type with the original set of integers from one through n.",
+      "dependencies": "This correspondence uses the natural-number definition of positivity and the indexing convention for Fin.",
+      "hypotheses": "The positivity premise is exactly the membership in the positive integers used in the opening line of the conjecture.",
+      "nonvacuity": "Every positive size has the identity permutation and hence a comparable pair of Wachs endpoints on the diagonal.",
+      "quantifiers": "Every positive natural size is quantified before the two endpoint permutations are chosen.",
+      "scope_and_credit": "Section two of the first Brenti and Sentinelli preprint specifies the positive integers and indexing set used in Conjecture Six point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an odd size, the last value has no in-range successor. At size one there are no in-range pairs and the unique permutation qualifies.",
+      "clause": "wachs-pairs",
+      "conclusion": "The two position equalities express adjacency in either orientation and give the paper definition on pages four and five.",
+      "definitions": "Subtracting one from the original paired values makes the lower value even. The inverse permutation gives the positions of both values.",
+      "dependencies": "The equivalence uses the original involution and the inverse of a bijection. No parametrization of Wachs permutations is required.",
+      "hypotheses": "Both values must lie in Fin n, with the first even and the second exactly one larger. Distinct paired values have distinct inverse positions.",
+      "nonvacuity": "The identity satisfies all pair adjacencies. At size two the transposition also satisfies them because either orientation is allowed.",
+      "quantifiers": "The universally quantified pair of Fin values ranges over every even zero-based value and its successor within the index type.",
+      "scope_and_credit": "This is the ordinary Wachs set defined in Section two and used by Brenti and Sentinelli in Conjecture Six point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty prefix or a threshold above the available values gives zero. A length at least the size compares equal full-permutation counts.",
+      "clause": "strong-bruhat",
+      "conclusion": "The prefix test recovers strong Bruhat comparison with the smaller permutation on the left, by the tableau criterion on page four.",
+      "definitions": "For sorted prefixes of equal length, componentwise increasing comparison is equivalent to comparing all upper-tail counts in the same direction.",
+      "dependencies": "Theorem Two point Four makes all prefix comparisons sufficient. On an increasing Bruhat cover a larger entry moves earlier, so every prefix upper-tail count is weakly increasing. This proves necessity along any Bruhat chain.",
+      "hypotheses": "The two permutations act on the same Fin type, so the prefixes being compared have equal lengths and the same threshold indexing.",
+      "nonvacuity": "At size two the identity is below the transposition. At prefix length one and zero-based threshold one the count is zero versus one.",
+      "quantifiers": "For every natural prefix length and threshold the first permutation has at most as many entries at or above the threshold.",
+      "scope_and_credit": "Section three on page seven restricts ambient strong Bruhat order to the ordinary Wachs set for the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints give a one-element interval. Distinct comparable endpoints give the strict predecessor sum used by the recurrence.",
+      "clause": "induced-interval",
+      "conclusion": "The membership conclusion holds for all intervals of that poset, with the Möbius recurrence summing over its Wachs elements.",
+      "definitions": "The induced interval consists of the Wachs permutations between those endpoints in the ambient order, as in the predecessor filter.",
+      "dependencies": "The interval clause uses the Wachs membership definition and the same strong Bruhat comparison at the endpoints and in the predecessor filter.",
+      "hypotheses": "The endpoint membership predicates and the ambient order comparison together are exactly the condition for an interval of the induced poset.",
+      "nonvacuity": "Both orientations at size two give a strict comparable Wachs pair, and at every size the diagonal interval at the identity exists.",
+      "quantifiers": "The target takes arbitrary endpoints of the same size, then requires both to be Wachs and the lower endpoint to be below the upper.",
+      "scope_and_credit": "The interval interpretation is the one in Section six. Under zero extension, incomparable and reverse-ordered pairs have zero Möbius value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal remains one at every step. At a cover the sole contributing predecessor is the lower endpoint, giving minus one.",
+      "clause": "mobius-recurrence",
+      "conclusion": "Induction on the longest strict chain from the lower endpoint gives the standard Möbius value after at most that many iterations. The permutation count bounds this length.",
+      "definitions": "The initial function is the Kronecker delta at the lower endpoint. Each step retains the diagonal and negates the previous sum over strict Wachs predecessors.",
+      "dependencies": "This uses the finite-poset Möbius recurrence, the induced Bruhat order, and the strict-chain bound from the finite ambient permutation type.",
+      "hypotheses": "For an upper endpoint in the induced interval, every contributing predecessor is Wachs, lies above the lower endpoint, and is strictly below the upper endpoint.",
+      "nonvacuity": "At size two the identity to transposition interval is a cover and yields the off-diagonal value minus one.",
+      "quantifiers": "For a fixed lower Wachs endpoint the iteration computes values for each comparable upper Wachs endpoint of the same size.",
+      "scope_and_credit": "The recurrence represents the ordinary Wachs poset Möbius function of Conjecture Six point One for both parities and arbitrary comparable endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause includes odd sizes with a movable singleton, even sizes with complete pairing, diagonal intervals, and the unique interval at size one.",
+      "clause": "three-values",
+      "conclusion": "The integer membership asserts the conjecture in the positive direction, with the three allowed values from the source displayed formula.",
+      "definitions": "The finite set literal in the Lean conclusion denotes the integer set consisting of negative one, zero, and one.",
+      "dependencies": "The conclusion refers to the integer-valued recurrence in the same frozen file and the declaration imports Mathlib only.",
+      "hypotheses": "The only hypotheses are positive size, membership of both endpoints in the ordinary Wachs set, and lower-to-upper comparison.",
+      "nonvacuity": "The diagonal value one and the off-diagonal cover value minus one occur within the stated hypotheses.",
+      "quantifiers": "The membership condition follows for every positive size and pair of comparable Wachs endpoints in the frozen proposition.",
+      "scope_and_credit": "This is Brenti and Sentinelli’s Conjecture Six point One in full. The later Trureturing dossier supplies a written proof for the same scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fd47f295eb94554876871a1af149de0c5af1deb8b9118ada388b2f06b5cda20",
+  "repository": "lean4human/L4H-20261209-215114-0EA6-BrentiSentinelliWachsIntervalMobius",
+  "reviewer_operation": "site-review-aTUQEwR01eOb9p8fVOuQVXpdf9VUJkgFDZFR54wFrWM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the opening positive-size quantifier, the ordinary Wachs adjacency condition, the strong Bruhat comparison, both endpoint hypotheses, the Möbius function of the induced interval and the asserted three integer values. The argument for comparison follows the source tableau criterion, and the recurrence is determined by the diagonal and strict predecessor equations. All comparable endpoints in both parities are included. Extending the function by zero to pairs outside the order makes those pairs automatic. The original question covers the whole range of the frozen target.",
+  "source_digest": "8dfdb13f50d426007c390c29616a391f5751f7277e37c711cff14d487acb73c0",
+  "target_id": "proposition"
+}
